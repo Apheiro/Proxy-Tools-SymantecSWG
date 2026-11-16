@@ -144,7 +144,7 @@ pub fn parse_reader_controlled(
         let event = reader.read_event_into(&mut buffer).map_err(|error| match error {
             quick_xml::Error::Io(error) => error.to_string(),
             _ => "Malformed XML".into(),
-        })?;
+        })?.into_owned();
         // Validate all tokens, including comments, PI, declarations and end names.
         std::str::from_utf8(&buffer).map_err(|_| "Response is not UTF-8 XML")?;
         let empty = matches!(&event, Event::Empty(_));
